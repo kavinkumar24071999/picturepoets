@@ -1,10 +1,23 @@
+import { galleryStories } from "./galleryStories";
+
 export const studio = {
   name: "Picture Poets",
-  email: "hello@picturepoets.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://picturepoets.vercel.app",
+  phone: "+919489556554",
+  phoneLabel: "+91 94895 56554",
+  instagram: "https://www.instagram.com/picture._.poets",
+  towns: ["Rasipuram", "Salem"],
+  region: "Tamil Nadu",
   tagline: "Wedding photographs, kept like a poem.",
   description:
-    "Picture Poets photographs weddings, engagements, and the people around them. The edit is short enough to read from the first frame to the last.",
+    "Picture Poets photographs weddings, engagements, maternity, puberty functions, and baptisms in Rasipuram, Salem, and nearby towns in Tamil Nadu. The edit is short enough to read from the first frame to the last.",
 };
+
+export function whatsappLink(text: string) {
+  return `https://wa.me/${studio.phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+}
+
+export const whatsappGreeting = "Hello Picture Poets, I would like to book a photography session.";
 
 export type Photo = {
   src: string;
@@ -13,8 +26,18 @@ export type Photo = {
   height: number;
 };
 
+export type Kind = {
+  id: string;
+  label: string;
+  singular: string;
+  search: string;
+  text: string;
+};
+
 export type Story = {
   slug: string;
+  kind: string;
+  label?: string;
   title: string;
   place: string;
   when: string;
@@ -23,21 +46,34 @@ export type Story = {
   photos: Photo[];
 };
 
+export function storyLabel(story: Story) {
+  return story.label ?? getKind(story.kind)?.singular;
+}
+
 export function storyMeta(story: Story) {
-  return [story.place, story.when].filter(Boolean).join(" · ");
+  return [storyLabel(story), story.place, story.when].filter(Boolean).join(" · ");
 }
 
 export function getStory(slug: string) {
   return stories.find((story) => story.slug === slug);
 }
 
-export const stories: Story[] = [
+export function getKind(id: string) {
+  return kinds.find((kind) => kind.id === id);
+}
+
+export function storiesOf(kindId: string) {
+  return stories.filter((story) => story.kind === kindId);
+}
+
+const weddingStories: Story[] = [
   {
     slug: "praveen-rivetha",
+    kind: "wedding",
     title: "Praveen & Rivetha",
     place: "Emmanuel Church",
     when: "September 2026",
-    line: "The evening before, then the morning at the church.",
+    line: "A look under the pavilion, then out through the church door.",
     cover: {
       src: "/photos/pr-gaze.jpg",
       alt: "A bride in a white saree looks up at the groom under a pavilion.",
@@ -45,18 +81,6 @@ export const stories: Story[] = [
       height: 1800,
     },
     photos: [
-      {
-        src: "/photos/pr-jewels.jpg",
-        alt: "Close view of a bride's bangles and necklace as she holds the groom's arm.",
-        width: 1200,
-        height: 1800,
-      },
-      {
-        src: "/photos/pr-rings.jpg",
-        alt: "A couple holds their rings toward the camera.",
-        width: 1200,
-        height: 1800,
-      },
       {
         src: "/photos/pr-gaze.jpg",
         alt: "A bride in a white saree looks up at the groom under a pavilion.",
@@ -91,6 +115,7 @@ export const stories: Story[] = [
   },
   {
     slug: "sree-srija",
+    kind: "wedding",
     title: "Sree & Srija",
     place: "Temple",
     when: "September 2026",
@@ -130,6 +155,7 @@ export const stories: Story[] = [
   },
   {
     slug: "sid-gayu",
+    kind: "wedding",
     title: "Sid & Gayu",
     place: "",
     when: "May 2025",
@@ -163,18 +189,68 @@ export const stories: Story[] = [
   },
 ];
 
-export const offerings = [
+export const stories: Story[] = [...weddingStories, ...galleryStories];
+
+export const heroPhoto = stories[0].cover;
+
+export const recentStories = ["praveen-rivetha", "sree-srija", "karmegam-jemima"].flatMap(
+  (slug) => getStory(slug) ?? [],
+);
+
+// The home page grid is built for eight portrait photos and two wide ones.
+export const peek = [
+  "ss-hold",
+  "ks-garland",
+  "pf-henna",
+  "kv-look",
+  "en-lean",
+  "en-palm",
+  "bs-look",
+  "pr-door",
+  "kj-down",
+  "bt-cap",
+].flatMap((name) => {
+  const src = `/photos/${name}.jpg`;
+  const story = stories.find((item) => item.photos.some((photo) => photo.src === src));
+  const photo = story?.photos.find((item) => item.src === src);
+  return story && photo ? [{ story, photo }] : [];
+});
+
+export const kinds: Kind[] = [
   {
-    title: "Weddings",
+    id: "wedding",
+    label: "Weddings",
+    singular: "Wedding",
+    search: "Wedding photography",
     text: "The ceremony, the portraits, and the hour after. We stay for the parts people usually miss.",
   },
   {
-    title: "Engagements",
-    text: "A shorter sitting for two. Enough time for clothes, hands, and one true picture of the pair.",
+    id: "engagement",
+    label: "Engagements",
+    singular: "Engagement",
+    search: "Engagement photography",
+    text: "The rings, the families, and one true picture of the pair.",
   },
   {
-    title: "Families",
-    text: "Parents, siblings, and the child who will not be posed. They belong in the same poem.",
+    id: "maternity",
+    label: "Maternity and baby showers",
+    singular: "Maternity",
+    search: "Maternity and baby shower photography",
+    text: "A slow hour before everything changes, or the full baby shower with the family around.",
+  },
+  {
+    id: "puberty",
+    label: "Puberty functions",
+    singular: "Puberty function",
+    search: "Puberty function photography",
+    text: "The silk, the garlands, and the relatives who came a long way to bless her.",
+  },
+  {
+    id: "kids",
+    label: "Baptisms and children",
+    singular: "Children",
+    search: "Baptism and baby photography",
+    text: "Baptisms, birthdays, and the child who will not be posed.",
   },
 ];
 
@@ -199,8 +275,8 @@ export const steps = [
 export const occasions = [
   { id: "wedding", label: "A wedding" },
   { id: "engagement", label: "An engagement" },
-  { id: "family", label: "A family portrait" },
+  { id: "maternity", label: "Maternity or a baby shower" },
+  { id: "puberty", label: "A puberty function" },
+  { id: "kids", label: "A baptism or children" },
   { id: "other", label: "Something else" },
 ] as const;
-
-export type OccasionId = (typeof occasions)[number]["id"];

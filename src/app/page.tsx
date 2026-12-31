@@ -1,35 +1,49 @@
 import Image from "next/image";
 import Link from "next/link";
 import { InquiryForm } from "@/components/InquiryForm";
-import { offerings, steps, stories, storyMeta, studio } from "@/data/site";
+import { Logo } from "@/components/Logo";
+import { StoryGrid } from "@/components/StoryGrid";
+import {
+  heroPhoto,
+  kinds,
+  peek,
+  recentStories,
+  steps,
+  stories,
+  storiesOf,
+  storyLabel,
+  studio,
+  whatsappGreeting,
+  whatsappLink,
+} from "@/data/site";
 
 export default function Home() {
-  const featured = stories[0];
-
   return (
     <>
       <section className="hero-full" id="top">
         <div className="hero-media">
           <Image
-            src={featured.cover.src}
-            alt={featured.cover.alt}
+            src={heroPhoto.src}
+            alt={heroPhoto.alt}
             fill
             priority
             sizes="100vw"
-            style={{ objectFit: "cover", objectPosition: "center 28%" }}
+            style={{ objectFit: "cover", objectPosition: "center 34%" }}
           />
         </div>
         <div className="hero-shade" />
         <div className="hero-caption">
-          <p className="eyebrow">{storyMeta(featured)}</p>
-          <h1>{featured.title}</h1>
+          <h1 aria-label={studio.name}>
+            <Logo size="hero" />
+          </h1>
           <p className="hero-lead">{studio.tagline}</p>
+          <p className="hero-place">Wedding photographers in {studio.towns.join(" and ")}</p>
           <div className="hero-actions">
-            <Link className="button button-light" href={`/stories/${featured.slug}`}>
-              View this wedding
-            </Link>
-            <a className="button button-ghost" href="#work">
-              All stories
+            <a className="button button-light" href="#peek">
+              Take a peek
+            </a>
+            <a className="button button-ghost" href="#book">
+              Book a date
             </a>
           </div>
         </div>
@@ -42,31 +56,46 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="work" id="work" aria-labelledby="work-title">
+      <section className="peek" id="peek" aria-labelledby="peek-title">
         <div className="section-head">
-          <p className="eyebrow">Work</p>
-          <h2 id="work-title">Three weddings</h2>
-          <p>Open a name to read that day from the first frame to the last.</p>
+          <p className="eyebrow">Our work</p>
+          <h2 id="peek-title">Take a peek</h2>
+          <p>Ten favourites. Open one to see the rest of that day.</p>
         </div>
-        <ul className="story-index">
-          {stories.map((story) => (
-            <li key={story.slug}>
-              <Link className="story-card" href={`/stories/${story.slug}`}>
-                <span className="story-card-photo">
-                  <Image
-                    src={story.cover.src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 800px) 100vw, 33vw"
-                    style={{ objectFit: "cover", objectPosition: "center 20%" }}
-                  />
-                </span>
-                <h3>{story.title}</h3>
-                <p>{storyMeta(story)}</p>
+        <ul className="peek-grid">
+          {peek.map(({ photo, story }) => (
+            <li key={photo.src} className={photo.width > photo.height ? "is-wide" : undefined}>
+              <Link href={`/stories/${story.slug}`} aria-label={`${story.title}. ${photo.alt}`}>
+                <Image
+                  src={photo.src}
+                  alt=""
+                  fill
+                  sizes={
+                    photo.width > photo.height
+                      ? "(max-width: 860px) 100vw, 50vw"
+                      : "(max-width: 860px) 50vw, 25vw"
+                  }
+                  style={{ objectFit: "cover", objectPosition: "center 25%" }}
+                />
+                <span>{storyLabel(story)}</span>
               </Link>
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="work" id="work" aria-labelledby="work-title">
+        <div className="section-head">
+          <p className="eyebrow">Stories</p>
+          <h2 id="work-title">Recent stories</h2>
+          <p>Open a name to see that day from the first frame to the last.</p>
+        </div>
+        <StoryGrid stories={recentStories} />
+        <p className="event-end">
+          <Link className="button button-ink" href="/stories">
+            All stories ({stories.length})
+          </Link>
+        </p>
       </section>
 
       <section className="band sessions" aria-labelledby="sessions-title">
@@ -75,10 +104,15 @@ export default function Home() {
           <h2 id="sessions-title">What we photograph</h2>
         </div>
         <div className="offerings">
-          {offerings.map((item) => (
-            <article key={item.title}>
-              <h3>{item.title}</h3>
+          {kinds.map((item) => (
+            <article key={item.id}>
+              <h3>{item.label}</h3>
               <p>{item.text}</p>
+              {storiesOf(item.id).length ? (
+                <p>
+                  <Link href={`/events/${item.id}`}>See {item.label.toLowerCase()}</Link>
+                </p>
+              ) : null}
             </article>
           ))}
         </div>
@@ -105,6 +139,14 @@ export default function Home() {
           <p className="eyebrow">Book</p>
           <h2 id="book-title">Begin with a date</h2>
           <p>Tell us the day, the place, and who will be in the pictures. We reply personally.</p>
+          <div className="contact-actions">
+            <a className="button button-ink" href={whatsappLink(whatsappGreeting)}>
+              WhatsApp us
+            </a>
+            <a className="button button-line" href={`tel:${studio.phone}`}>
+              Call {studio.phoneLabel}
+            </a>
+          </div>
         </div>
         <InquiryForm />
       </section>
