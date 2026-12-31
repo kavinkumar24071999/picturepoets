@@ -46,8 +46,12 @@ export type Story = {
   photos: Photo[];
 };
 
+export function storyLabel(story: Story) {
+  return story.label ?? getKind(story.kind)?.singular;
+}
+
 export function storyMeta(story: Story) {
-  return [story.label ?? getKind(story.kind)?.singular, story.place, story.when].filter(Boolean).join(" · ");
+  return [storyLabel(story), story.place, story.when].filter(Boolean).join(" · ");
 }
 
 export function getStory(slug: string) {
@@ -186,6 +190,31 @@ const weddingStories: Story[] = [
 ];
 
 export const stories: Story[] = [...weddingStories, ...galleryStories];
+
+export const heroPhoto = stories[0].cover;
+
+export const recentStories = ["praveen-rivetha", "sree-srija", "karmegam-jemima"].flatMap(
+  (slug) => getStory(slug) ?? [],
+);
+
+// The home page grid is built for eight portrait photos and two wide ones.
+export const peek = [
+  "ss-hold",
+  "ks-garland",
+  "pf-henna",
+  "kv-look",
+  "en-lean",
+  "en-palm",
+  "bs-look",
+  "pr-door",
+  "kj-down",
+  "bt-cap",
+].flatMap((name) => {
+  const src = `/photos/${name}.jpg`;
+  const story = stories.find((item) => item.photos.some((photo) => photo.src === src));
+  const photo = story?.photos.find((item) => item.src === src);
+  return story && photo ? [{ story, photo }] : [];
+});
 
 export const kinds: Kind[] = [
   {

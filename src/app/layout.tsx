@@ -52,7 +52,14 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description: studio.description,
-    images: [{ url: "/photos/pr-gaze.jpg", alt: "A bride looks up at the groom." }],
+    images: [
+      {
+        url: "/share.jpg",
+        width: 1200,
+        height: 630,
+        alt: "The Picture Poets logo over a photo of a bride looking up at the groom.",
+      },
+    ],
   },
 };
 
