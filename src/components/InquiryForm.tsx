@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { occasions, studio, type OccasionId } from "@/data/site";
+import { occasions, studio, whatsappGreeting, whatsappLink, type OccasionId } from "@/data/site";
 
 type Fields = {
   name?: string;
+  phone?: string;
   email?: string;
   occasion?: string;
   note?: string;
@@ -14,7 +15,7 @@ type Status =
   | { kind: "idle" }
   | { kind: "sending" }
   | { kind: "sent" }
-  | { kind: "preview"; mailto: string }
+  | { kind: "preview"; whatsapp: string }
   | { kind: "error"; message: string; fields?: Fields };
 
 export function InquiryForm() {
@@ -26,6 +27,7 @@ export function InquiryForm() {
     const data = new FormData(form);
     const payload = {
       name: String(data.get("name") || ""),
+      phone: String(data.get("phone") || ""),
       email: String(data.get("email") || ""),
       occasion: String(data.get("occasion") || "") as OccasionId,
       when: String(data.get("when") || ""),
@@ -67,20 +69,18 @@ export function InquiryForm() {
         occasions.find((item) => item.id === payload.occasion)?.label || payload.occasion;
       const text = [
         `Name: ${payload.name}`,
-        `Email: ${payload.email}`,
+        `Phone: ${payload.phone}`,
+        ...(payload.email ? [`Email: ${payload.email}`] : []),
         `Session: ${occasion}`,
         `When: ${payload.when || "Flexible"}`,
         "",
         payload.note,
       ].join("\n");
-      const mailto = `mailto:${studio.email}?subject=${encodeURIComponent(
-        `Session inquiry from ${payload.name}`,
-      )}&body=${encodeURIComponent(text)}`;
-      setStatus({ kind: "preview", mailto });
+      setStatus({ kind: "preview", whatsapp: whatsappLink(text) });
     } catch {
       setStatus({
         kind: "error",
-        message: "The note could not be sent. You can email us directly.",
+        message: "The note could not be sent. You can reach us on WhatsApp instead.",
       });
     }
   }
@@ -97,15 +97,28 @@ export function InquiryForm() {
         {fields?.name ? <p className="field-error">{fields.name}</p> : null}
       </div>
       <div className="field">
+        <label htmlFor="phone">
+          <span>Phone or WhatsApp number</span>
+        </label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          required
+          aria-invalid={Boolean(fields?.phone)}
+        />
+        {fields?.phone ? <p className="field-error">{fields.phone}</p> : null}
+      </div>
+      <div className="field">
         <label htmlFor="email">
-          <span>Email</span>
+          <span>Email (optional)</span>
         </label>
         <input
           id="email"
           name="email"
           type="email"
           autoComplete="email"
-          required
           aria-invalid={Boolean(fields?.email)}
         />
         {fields?.email ? <p className="field-error">{fields.email}</p> : null}
@@ -114,7 +127,7 @@ export function InquiryForm() {
         <label htmlFor="occasion">
           <span>What should we photograph?</span>
         </label>
-        <select id="occasion" name="occasion" defaultValue="couples" required>
+        <select id="occasion" name="occasion" defaultValue="wedding" required>
           {occasions.map((item) => (
             <option key={item.id} value={item.id}>
               {item.label}
@@ -150,14 +163,14 @@ export function InquiryForm() {
       ) : null}
       {status.kind === "preview" ? (
         <p className="notice" role="status">
-          Email delivery is not connected on this deploy yet.{" "}
-          <a href={status.mailto}>Open this note in your mail app</a>, or add Resend keys on Vercel.
+          One more step: <a href={status.whatsapp}>send this note to us on WhatsApp</a>. Your details are
+          already filled in.
         </p>
       ) : null}
       {status.kind === "error" ? (
         <p className="notice" role="alert">
           {status.message}{" "}
-          <a href={`mailto:${studio.email}`}>Email {studio.email}</a>
+          <a href={whatsappLink(whatsappGreeting)}>WhatsApp {studio.phoneLabel}</a>
         </p>
       ) : null}
     </form>

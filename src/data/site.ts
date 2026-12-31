@@ -1,10 +1,22 @@
 export const studio = {
   name: "Picture Poets",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://picturepoets.vercel.app",
   email: "hello@picturepoets.com",
+  phone: "+919489556554",
+  phoneLabel: "+91 94895 56554",
+  instagram: "https://www.instagram.com/picture._.poets",
+  towns: ["Rasipuram", "Salem"],
+  region: "Tamil Nadu",
   tagline: "Wedding photographs, kept like a poem.",
   description:
-    "Picture Poets photographs weddings, engagements, and the people around them. The edit is short enough to read from the first frame to the last.",
+    "Picture Poets photographs weddings, engagements, and families in Rasipuram, Salem, and nearby towns in Tamil Nadu. The edit is short enough to read from the first frame to the last.",
 };
+
+export function whatsappLink(text: string) {
+  return `https://wa.me/${studio.phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+}
+
+export const whatsappGreeting = "Hello Picture Poets, I would like to book a photography session.";
 
 export type Photo = {
   src: string;

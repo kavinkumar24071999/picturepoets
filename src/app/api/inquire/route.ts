@@ -2,6 +2,7 @@ import { occasions, type OccasionId } from "@/data/site";
 
 type Payload = {
   name?: string;
+  phone?: string;
   email?: string;
   occasion?: string;
   when?: string;
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
   }
 
   const name = clean(payload.name, 80);
+  const phone = clean(payload.phone, 30);
   const email = clean(payload.email, 120);
   const occasion = clean(payload.occasion, 40);
   const when = clean(payload.when, 80);
@@ -38,7 +40,8 @@ export async function POST(request: Request) {
   const fields: Record<string, string> = {};
 
   if (name.length < 2) fields.name = "Add your name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.email = "Add an email we can reply to.";
+  if (!/^\d{10,15}$/.test(phone.replace(/\D/g, ""))) fields.phone = "Add a phone number with at least 10 digits.";
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.email = "Check this email, or leave it empty.";
   if (!occasionIds.has(occasion)) fields.occasion = "Choose a session.";
   if (note.length > 800) fields.note = "Keep the note under 800 characters.";
 
@@ -64,9 +67,9 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from,
       to: [to],
-      reply_to: email,
+      ...(email ? { reply_to: email } : {}),
       subject: `Session inquiry from ${name}`,
-      text: [`Name: ${name}`, `Email: ${email}`, `Session: ${label}`, `When: ${when || "Flexible"}`, "", note].join(
+      text: [`Name: ${name}`, `Phone: ${phone}`, `Email: ${email || "Not given"}`, `Session: ${label}`, `When: ${when || "Flexible"}`, "", note].join(
         "\n",
       ),
     }),

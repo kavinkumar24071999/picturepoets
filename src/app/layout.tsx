@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Great_Vibes, Outfit } from "next/font/google";
 import { Header } from "@/components/Header";
-import { studio } from "@/data/site";
+import { studio, whatsappGreeting, whatsappLink } from "@/data/site";
 import "./globals.css";
 
 const display = Fraunces({
@@ -22,17 +22,35 @@ const script = Great_Vibes({
   variable: "--font-script",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const title = "Picture Poets · Wedding photographers in Rasipuram and Salem";
+
+const business = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: studio.name,
+  description: studio.description,
+  url: studio.url,
+  image: new URL("/photos/pr-gaze.jpg", studio.url).href,
+  telephone: studio.phone,
+  sameAs: [studio.instagram],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: studio.towns[0],
+    addressRegion: studio.region,
+    addressCountry: "IN",
+  },
+  areaServed: studio.towns.map((name) => ({ "@type": "City", name })),
+};
 
 export const metadata: Metadata = {
-  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  metadataBase: new URL(studio.url),
   title: {
-    default: "Picture Poets",
+    default: title,
     template: "%s · Picture Poets",
   },
   description: studio.description,
   openGraph: {
-    title: "Picture Poets",
+    title,
     description: studio.description,
     images: [{ url: "/photos/pr-gaze.jpg", alt: "A bride looks up at the groom." }],
   },
@@ -46,17 +64,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} ${script.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(business).replace(/</g, "\\u003c") }}
+        />
         <a className="skip" href="#content">
           Skip to content
         </a>
         <Header />
         <main id="content">{children}</main>
         <footer className="site-footer">
-          <p>{studio.name}</p>
           <p>
+            {studio.name} · {studio.towns.join(", ")}, {studio.region}
+          </p>
+          <p className="footer-links">
+            <a href={`tel:${studio.phone}`}>{studio.phoneLabel}</a>
+            <a href={studio.instagram}>Instagram</a>
             <a href={`mailto:${studio.email}`}>{studio.email}</a>
           </p>
         </footer>
+        <a className="whatsapp-float" href={whatsappLink(whatsappGreeting)}>
+          WhatsApp us
+        </a>
       </body>
     </html>
   );

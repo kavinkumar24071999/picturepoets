@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { InquiryForm } from "@/components/InquiryForm";
-import { offerings, steps, stories, storyMeta, studio } from "@/data/site";
+import { offerings, steps, stories, storyMeta, studio, whatsappGreeting, whatsappLink } from "@/data/site";
 
 export default function Home() {
   const featured = stories[0];
@@ -24,6 +24,7 @@ export default function Home() {
           <p className="eyebrow">{storyMeta(featured)}</p>
           <h1>{featured.title}</h1>
           <p className="hero-lead">{studio.tagline}</p>
+          <p className="hero-place">Wedding photographers in {studio.towns.join(" and ")}</p>
           <div className="hero-actions">
             <Link className="button button-light" href={`/stories/${featured.slug}`}>
               View this wedding
@@ -105,6 +106,14 @@ export default function Home() {
           <p className="eyebrow">Book</p>
           <h2 id="book-title">Begin with a date</h2>
           <p>Tell us the day, the place, and who will be in the pictures. We reply personally.</p>
+          <div className="contact-actions">
+            <a className="button button-ink" href={whatsappLink(whatsappGreeting)}>
+              WhatsApp us
+            </a>
+            <a className="button button-line" href={`tel:${studio.phone}`}>
+              Call {studio.phoneLabel}
+            </a>
+          </div>
         </div>
         <InquiryForm />
       </section>
