@@ -324,6 +324,15 @@ h3,
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
+.event-page {
+  padding: calc(4.75rem + clamp(2rem, 5vw, 3.5rem)) var(--space) clamp(3rem, 8vw, 5rem);
+}
+
+.event-end {
+  margin: 2.5rem 0 0;
+}
+
+.section-head h1,
 .section-head h2,
 .book h2 {
   margin: 0.2rem 0 0;
