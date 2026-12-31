@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stories = kind ? storiesOf(kind.id) : [];
   if (!kind || !stories.length) return {};
   return {
-    title: `${kind.label} photography in ${studio.towns.join(" and ")}`,
+    title: `${kind.search} in ${studio.towns.join(" and ")}`,
     description: `${kind.text} Picture Poets photographs in ${studio.towns.join(", ")}, and nearby towns in ${studio.region}.`,
     openGraph: { images: [{ url: stories[0].cover.src, alt: stories[0].cover.alt }] },
   };

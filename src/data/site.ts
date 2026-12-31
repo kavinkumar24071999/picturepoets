@@ -30,6 +30,7 @@ export type Kind = {
   id: string;
   label: string;
   singular: string;
+  search: string;
   text: string;
 };
 
@@ -202,30 +203,35 @@ export const kinds: Kind[] = [
     id: "wedding",
     label: "Weddings",
     singular: "Wedding",
+    search: "Wedding photography",
     text: "The ceremony, the portraits, and the hour after. We stay for the parts people usually miss.",
   },
   {
     id: "engagement",
     label: "Engagements",
     singular: "Engagement",
+    search: "Engagement photography",
     text: "The rings, the families, and one true picture of the pair.",
   },
   {
     id: "maternity",
     label: "Maternity and baby showers",
     singular: "Maternity",
+    search: "Maternity and baby shower photography",
     text: "A slow hour before everything changes, or the full baby shower with the family around.",
   },
   {
     id: "puberty",
     label: "Puberty functions",
     singular: "Puberty function",
+    search: "Puberty function photography",
     text: "The silk, the garlands, and the relatives who came a long way to bless her.",
   },
   {
     id: "kids",
     label: "Baptisms and children",
-    singular: "Baptisms and children",
+    singular: "Children",
+    search: "Baptism and baby photography",
     text: "Baptisms, birthdays, and the child who will not be posed.",
   },
 ];
