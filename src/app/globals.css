@@ -109,6 +109,10 @@ h3,
   color: var(--ink);
 }
 
+.site-header.is-overlay .logo {
+  color: inherit;
+}
+
 .logo-script {
   font-family: var(--font-script), "Palatino Linotype", cursive;
   font-weight: 400;
