@@ -46,10 +46,10 @@ export const galleryStories: Story[] = [
         height: 807
       },
       {
-        src: "/photos/ks-stage.jpg",
+        src: "/photos/ks-stage-crop.jpg",
         alt: "A couple in garlands stands back to back on the wedding stage.",
         width: 1024,
-        height: 732
+        height: 658
       },
       {
         src: "/photos/ks-garland.jpg",
@@ -139,10 +139,10 @@ export const galleryStories: Story[] = [
     },
     photos: [
       {
-        src: "/photos/tg-church.jpg",
+        src: "/photos/tg-church-crop.jpg",
         alt: "A couple raises their hands in prayer at their wedding.",
-        width: 1024,
-        height: 1364
+        width: 902,
+        height: 982
       },
       {
         src: "/photos/tg-veil.jpg",
@@ -196,10 +196,10 @@ export const galleryStories: Story[] = [
     when: "September 2026",
     line: "Two rings, one open palm, and a question on one knee.",
     cover: {
-      src: "/photos/en-stand.jpg",
+      src: "/photos/en-stand-crop.jpg",
       alt: "A couple stands close in front of a floral stage.",
       width: 1024,
-      height: 1536
+      height: 1259
     },
     photos: [
       {
@@ -233,16 +233,16 @@ export const galleryStories: Story[] = [
         height: 716
       },
       {
-        src: "/photos/en-show.jpg",
+        src: "/photos/pr-rings.jpg",
         alt: "A couple holds their rings toward the camera.",
-        width: 1024,
-        height: 1536
+        width: 1200,
+        height: 1800
       },
       {
-        src: "/photos/en-stand.jpg",
+        src: "/photos/en-stand-crop.jpg",
         alt: "A couple stands close in front of a floral stage.",
         width: 1024,
-        height: 1536
+        height: 1259
       },
       {
         src: "/photos/en-lean.jpg",
@@ -260,16 +260,16 @@ export const galleryStories: Story[] = [
     when: "September 2026",
     line: "Gold silk, an old window, and three heartbeats.",
     cover: {
-      src: "/photos/kj-pair.jpg",
+      src: "/photos/kj-pair-crop.jpg",
       alt: "An expectant couple stands together, their hands joined.",
-      width: 1024,
+      width: 921,
       height: 970
     },
     photos: [
       {
-        src: "/photos/kj-window.jpg",
+        src: "/photos/kj-window-crop.jpg",
         alt: "An expectant mother in a gold saree looks out beside a wooden window.",
-        width: 1024,
+        width: 936,
         height: 1009
       },
       {
@@ -285,9 +285,9 @@ export const galleryStories: Story[] = [
         height: 1536
       },
       {
-        src: "/photos/kj-pair.jpg",
+        src: "/photos/kj-pair-crop.jpg",
         alt: "An expectant couple stands together, their hands joined.",
-        width: 1024,
+        width: 921,
         height: 970
       },
       {
@@ -436,10 +436,10 @@ export const galleryStories: Story[] = [
         height: 1583
       },
       {
-        src: "/photos/pf-petals.jpg",
+        src: "/photos/pf-petals-crop.jpg",
         alt: "Petals fall on a girl wearing a lotus garland.",
         width: 1024,
-        height: 1429
+        height: 1271
       },
       {
         src: "/photos/pf-sister.jpg",
@@ -499,12 +499,6 @@ export const galleryStories: Story[] = [
         alt: "A baby looks over his mother’s shoulder.",
         width: 1024,
         height: 1364
-      },
-      {
-        src: "/photos/bt-kiss.jpg",
-        alt: "A mother in an orange saree kisses her baby.",
-        width: 1024,
-        height: 1643
       },
       {
         src: "/photos/bt-cap.jpg",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { KindNav } from "@/components/KindNav";
 import { StoryGrid } from "@/components/StoryGrid";
 import { getKind, kinds, storiesOf, studio } from "@/data/site";
 
@@ -35,6 +36,7 @@ export default async function EventPage({ params }: Props) {
         <h1>{kind.label}</h1>
         <p>{kind.text}</p>
       </header>
+      <KindNav current={kind.id} />
       <StoryGrid stories={stories} />
       <p className="event-end">
         <Link className="button button-ink" href="/#book">

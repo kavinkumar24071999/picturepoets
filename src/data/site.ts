@@ -69,7 +69,7 @@ const weddingStories: Story[] = [
     title: "Praveen & Rivetha",
     place: "Emmanuel Church",
     when: "September 2026",
-    line: "The evening before, then the morning at the church.",
+    line: "A look under the pavilion, then out through the church door.",
     cover: {
       src: "/photos/pr-gaze.jpg",
       alt: "A bride in a white saree looks up at the groom under a pavilion.",
@@ -77,18 +77,6 @@ const weddingStories: Story[] = [
       height: 1800,
     },
     photos: [
-      {
-        src: "/photos/pr-jewels.jpg",
-        alt: "Close view of a bride's bangles and necklace as she holds the groom's arm.",
-        width: 1200,
-        height: 1800,
-      },
-      {
-        src: "/photos/pr-rings.jpg",
-        alt: "A couple holds their rings toward the camera.",
-        width: 1200,
-        height: 1800,
-      },
       {
         src: "/photos/pr-gaze.jpg",
         alt: "A bride in a white saree looks up at the groom under a pavilion.",

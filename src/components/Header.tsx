@@ -36,8 +36,8 @@ export function Header() {
         {open ? "Close" : "Menu"}
       </button>
       <nav id="site-nav" className="nav-links" aria-label="Primary">
-        <Link href="/#work" onClick={close}>
-          Work
+        <Link href="/stories" onClick={close}>
+          Stories
         </Link>
         <Link href="/#approach" onClick={close}>
           Approach

@@ -31,6 +31,14 @@ export function StoryFrames({ title, photos }: { title: string; photos: Photo[] 
     return () => window.removeEventListener("keydown", onKey);
   }, [index, photos.length]);
 
+  const portraits = photos.filter((photo) => photo.height > photo.width);
+  const lonePortrait = portraits.length % 2 ? portraits[portraits.length - 1] : undefined;
+
+  function frameClass(photo: Photo) {
+    if (photo.width >= photo.height) return "is-wide";
+    return photo === lonePortrait ? "is-lone" : undefined;
+  }
+
   function close() {
     dialogRef.current?.close();
     setIndex(null);
@@ -44,7 +52,7 @@ export function StoryFrames({ title, photos }: { title: string; photos: Photo[] 
     <>
       <ol className="frame-list">
         {photos.map((photo, photoIndex) => (
-          <li key={photo.src}>
+          <li key={photo.src} className={frameClass(photo)}>
             <button
               className="shot"
               type="button"
@@ -56,7 +64,7 @@ export function StoryFrames({ title, photos }: { title: string; photos: Photo[] 
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
-                sizes="(max-width: 800px) 100vw, 920px"
+                sizes={photo.width >= photo.height ? "(max-width: 860px) 100vw, 920px" : "(max-width: 860px) 100vw, 460px"}
                 style={{ width: "100%", height: "auto" }}
               />
             </button>

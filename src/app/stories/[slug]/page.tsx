@@ -43,6 +43,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
       <StoryFrames title={story.title} photos={story.photos} />
       <footer className="story-end">
         <Link href={`/stories/${next.slug}`}>Next story · {next.title}</Link>
+        <Link href="/stories">All stories</Link>
         <Link href="/#book">Book a date</Link>
       </footer>
     </article>

@@ -33,9 +33,9 @@ export default function Home() {
             <Link className="button button-light" href={`/stories/${featured.slug}`}>
               View this wedding
             </Link>
-            <a className="button button-ghost" href="#work">
+            <Link className="button button-ghost" href="/stories">
               All stories
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -54,6 +54,11 @@ export default function Home() {
           <p>Open a name to see that day from the first frame to the last.</p>
         </div>
         <StoryGrid stories={recent} />
+        <p className="event-end">
+          <Link className="button button-ink" href="/stories">
+            See all {stories.length} stories
+          </Link>
+        </p>
       </section>
 
       <section className="band sessions" aria-labelledby="sessions-title">
