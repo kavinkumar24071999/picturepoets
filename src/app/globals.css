@@ -110,7 +110,7 @@ h3,
 }
 
 .site-header.is-overlay .logo {
-  color: inherit;
+  color: var(--cream);
 }
 
 .logo-script {
@@ -664,6 +664,21 @@ textarea {
   font-family: var(--font-sans), sans-serif;
   font-style: normal;
   font-size: 0.9rem;
+}
+
+@media (min-width: 861px) {
+  .hero-caption {
+    width: min(64rem, 100%);
+    padding-bottom: 2.25rem;
+  }
+
+  .hero-full h1 {
+    font-size: clamp(3rem, 4.6vw, 4.6rem);
+  }
+
+  .hero-lead {
+    max-width: none;
+  }
 }
 
 @media (max-width: 860px) {
