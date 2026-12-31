@@ -67,9 +67,10 @@ export const galleryStories: Story[] = [
   },
   {
     slug: "keerthana-vivek",
+    label: "Reception",
     kind: "wedding",
     title: "Keerthana & Vivek",
-    place: "",
+    place: "Seerapalli",
     when: "May 2026",
     line: "Silver silk, purple bangles, and one quiet look on the stage.",
     cover: {
@@ -305,6 +306,7 @@ export const galleryStories: Story[] = [
   },
   {
     slug: "sanjana-baby-shower",
+    label: "Baby shower",
     kind: "maternity",
     title: "Sanjana’s baby shower",
     place: "",
@@ -461,6 +463,7 @@ export const galleryStories: Story[] = [
   },
   {
     slug: "baptism",
+    label: "Baptism",
     kind: "kids",
     title: "A baptism",
     place: "",
@@ -552,9 +555,10 @@ export const galleryStories: Story[] = [
     ]
   },
   {
-    slug: "family-celebration",
+    slug: "baptism-celebration",
+    label: "Baptism",
     kind: "kids",
-    title: "A family celebration",
+    title: "A baptism celebration",
     place: "",
     when: "March 2025",
     line: "Lifted high, kissed twice, and carried home.",

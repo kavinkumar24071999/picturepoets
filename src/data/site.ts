@@ -37,6 +37,7 @@ export type Kind = {
 export type Story = {
   slug: string;
   kind: string;
+  label?: string;
   title: string;
   place: string;
   when: string;
@@ -46,7 +47,7 @@ export type Story = {
 };
 
 export function storyMeta(story: Story) {
-  return [getKind(story.kind)?.singular, story.place, story.when].filter(Boolean).join(" · ");
+  return [story.label ?? getKind(story.kind)?.singular, story.place, story.when].filter(Boolean).join(" · ");
 }
 
 export function getStory(slug: string) {
