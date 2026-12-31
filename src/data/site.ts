@@ -1,7 +1,6 @@
 export const studio = {
   name: "Picture Poets",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://picturepoets.vercel.app",
-  email: "hello@picturepoets.com",
   phone: "+919489556554",
   phoneLabel: "+91 94895 56554",
   instagram: "https://www.instagram.com/picture._.poets",
@@ -214,5 +213,3 @@ export const occasions = [
   { id: "family", label: "A family portrait" },
   { id: "other", label: "Something else" },
 ] as const;
-
-export type OccasionId = (typeof occasions)[number]["id"];

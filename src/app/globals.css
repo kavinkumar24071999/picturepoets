@@ -490,13 +490,6 @@ textarea {
   color: var(--clay);
 }
 
-.hp {
-  position: absolute;
-  left: -9999px;
-  height: 0;
-  overflow: hidden;
-}
-
 .lightbox {
   width: min(68rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);

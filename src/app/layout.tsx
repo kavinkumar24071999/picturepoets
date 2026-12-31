@@ -80,7 +80,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <p className="footer-links">
             <a href={`tel:${studio.phone}`}>{studio.phoneLabel}</a>
             <a href={studio.instagram}>Instagram</a>
-            <a href={`mailto:${studio.email}`}>{studio.email}</a>
           </p>
         </footer>
         <a className="whatsapp-float" href={whatsappLink(whatsappGreeting)}>
