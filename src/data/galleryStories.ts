@@ -406,5 +406,189 @@ export const galleryStories: Story[] = [
         height: 1318
       }
     ]
+  },
+  {
+    slug: "puberty-function",
+    kind: "puberty",
+    title: "A puberty function",
+    place: "",
+    when: "June 2025",
+    line: "Lotus garlands, silver jewels, and every hand in the family.",
+    cover: {
+      src: "/photos/pf-stage.jpg",
+      alt: "A girl smiles on a pink stage decorated with lotus flowers.",
+      width: 1024,
+      height: 1372
+    },
+    photos: [
+      {
+        src: "/photos/pf-portrait.jpg",
+        alt: "A girl in a red and green silk saree stands with folded arms.",
+        width: 1024,
+        height: 1536
+      },
+      {
+        src: "/photos/pf-jewels.jpg",
+        alt: "Close view of layered silver temple jewellery.",
+        width: 1024,
+        height: 1583
+      },
+      {
+        src: "/photos/pf-petals.jpg",
+        alt: "Petals fall on a girl wearing a lotus garland.",
+        width: 1024,
+        height: 1429
+      },
+      {
+        src: "/photos/pf-sister.jpg",
+        alt: "A relative leans in to whisper to a girl on the stage.",
+        width: 1024,
+        height: 1536
+      },
+      {
+        src: "/photos/pf-henna.jpg",
+        alt: "A smiling girl surrounded by hands covered in henna.",
+        width: 1024,
+        height: 880
+      },
+      {
+        src: "/photos/pf-stage.jpg",
+        alt: "A girl smiles on a pink stage decorated with lotus flowers.",
+        width: 1024,
+        height: 1372
+      }
+    ]
+  },
+  {
+    slug: "baptism",
+    kind: "kids",
+    title: "A baptism",
+    place: "",
+    when: "October 2024",
+    line: "A full church, a small white shirt, and one brave face.",
+    cover: {
+      src: "/photos/bt-cap.jpg",
+      alt: "A baby in a white cap looks up and smiles.",
+      width: 1024,
+      height: 1536
+    },
+    photos: [
+      {
+        src: "/photos/bt-church.jpg",
+        alt: "A congregation stands inside a church.",
+        width: 1024,
+        height: 683
+      },
+      {
+        src: "/photos/bt-prayer.jpg",
+        alt: "A priest blesses a baby held by the parents.",
+        width: 1024,
+        height: 683
+      },
+      {
+        src: "/photos/bt-dress.jpg",
+        alt: "A family dresses a baby in white.",
+        width: 1024,
+        height: 683
+      },
+      {
+        src: "/photos/bt-shoulder.jpg",
+        alt: "A baby looks over his mother’s shoulder.",
+        width: 1024,
+        height: 1364
+      },
+      {
+        src: "/photos/bt-kiss.jpg",
+        alt: "A mother in an orange saree kisses her baby.",
+        width: 1024,
+        height: 1643
+      },
+      {
+        src: "/photos/bt-cap.jpg",
+        alt: "A baby in a white cap looks up and smiles.",
+        width: 1024,
+        height: 1536
+      }
+    ]
+  },
+  {
+    slug: "baby-portraits",
+    kind: "kids",
+    title: "Baby portraits",
+    place: "",
+    when: "April 2026",
+    line: "Toys, a guitar, and no posing at all.",
+    cover: {
+      src: "/photos/bp-tummy.jpg",
+      alt: "A baby lies on his tummy with a pink toy.",
+      width: 1024,
+      height: 1074
+    },
+    photos: [
+      {
+        src: "/photos/bp-toys.jpg",
+        alt: "A baby in a bright shirt sits with soft toys.",
+        width: 1024,
+        height: 723
+      },
+      {
+        src: "/photos/bp-tummy.jpg",
+        alt: "A baby lies on his tummy with a pink toy.",
+        width: 1024,
+        height: 1074
+      },
+      {
+        src: "/photos/bp-guitar.jpg",
+        alt: "A baby sits with a guitar across his lap.",
+        width: 1024,
+        height: 769
+      },
+      {
+        src: "/photos/bp-look.jpg",
+        alt: "A baby looks up, seen from the side.",
+        width: 1024,
+        height: 1364
+      }
+    ]
+  },
+  {
+    slug: "family-celebration",
+    kind: "kids",
+    title: "A family celebration",
+    place: "",
+    when: "March 2025",
+    line: "Lifted high, kissed twice, and carried home.",
+    cover: {
+      src: "/photos/fc-kiss.jpg",
+      alt: "A father kisses his child in front of balloons.",
+      width: 1024,
+      height: 1024
+    },
+    photos: [
+      {
+        src: "/photos/fc-lift.jpg",
+        alt: "A father lifts his child into the air as the mother watches.",
+        width: 1024,
+        height: 768
+      },
+      {
+        src: "/photos/fc-kiss.jpg",
+        alt: "A father kisses his child in front of balloons.",
+        width: 1024,
+        height: 1024
+      },
+      {
+        src: "/photos/fc-mono.jpg",
+        alt: "Black and white: a child in his mother’s arms.",
+        width: 1024,
+        height: 769
+      },
+      {
+        src: "/photos/fc-three.jpg",
+        alt: "Parents hold their child close.",
+        width: 1024,
+        height: 1365
+      }
+    ]
   }
 ];
